@@ -2,7 +2,7 @@ import "../scripts/app";
 import { SITE } from "../config";
 import { $, cleanPhone, openExternal, waHref, toast } from "../scripts/util";
 import { validate, wireFields, rememberCustomer } from "../scripts/forms";
-import { nowIST } from "../scripts/time";
+import { nowIST } from "time";
 
 /* Open-now indicator (Chennai time) */
 const toMin = (t: string) => +t.split(":")[0] * 60 + +t.split(":")[1];
