@@ -1,7 +1,7 @@
 /**
  * All scheduling runs on Chennai time (IST), whatever time zone the visitor's phone is in.
  */
-import { ORDER } from "../config";
+import { ORDER } from "config";
 
 export type Day = { iso: string; y: number; m: number; d: number; weekday: number };
 export type Slot = { key: string; start: number; end: number; label: string; available: boolean };
