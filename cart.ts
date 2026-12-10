@@ -1,5 +1,5 @@
-import { ORDER, ADDONS, DELIVERY_AREAS } from "../config";
-import { productById, isCake, type Product } from "../data/catalog";
+import { ORDER, ADDONS, DELIVERY_AREAS } from "config";
+import { productById, isCake, type Product } from "catalog";
 import { store } from "./util";
 
 export type Line = {
