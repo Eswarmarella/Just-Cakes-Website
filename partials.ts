@@ -2,12 +2,12 @@
  * Shared HTML partials. Rendered into every page at build time by the
  * `partials` Vite plugin (see vite.config.ts), so pages ship as real static HTML.
  */
-import { SITE, ORDER, DELIVERY_AREAS, PRIMARY_PHONE } from "../config";
-import { CATEGORIES, PRODUCTS, startingPrice, type Product, type Category } from "../data/catalog";
-import { REVIEWS, REVIEW_TOPICS, FAQS } from "../data/content";
-import { icon, whatsappIcon, starFill, googleG } from "./icons";
-import { illustrate, type Art } from "./illustrations";
-import { photoImg, type Photo } from "../data/images";
+import { SITE, ORDER, DELIVERY_AREAS, PRIMARY_PHONE } from "config";
+import { CATEGORIES, PRODUCTS, startingPrice, type Product, type Category } from "catalog";
+import { REVIEWS, REVIEW_TOPICS, FAQS } from "content";
+import { icon, whatsappIcon, starFill, googleG } from "icons";
+import { illustrate, type Art } from "illustrations";
+import { photoImg, type Photo } from "images";
 
 export const esc = (s: string | number) =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
