@@ -6,10 +6,10 @@
  *   {{icon:name:classes}}   → inline SVG icon
  */
 import * as P from "./partials";
-import { CATEGORIES, PRODUCTS } from "../data/catalog";
-import { heroSceneSVG, shopSVG, illustrate } from "./illustrations";
-import { PAGE_PHOTOS, photoImg } from "../data/images";
-import { icon, whatsappIcon, starFill, googleG } from "./icons";
+import { CATEGORIES, PRODUCTS } from "catalog";
+import { heroSceneSVG, shopSVG, illustrate } from "illustrations";
+import { PAGE_PHOTOS, photoImg } from "images";
+import { icon, whatsappIcon, starFill, googleG } from "icons";
 
 const blocks: Record<string, (arg: string) => string> = {
   meta: () => `
