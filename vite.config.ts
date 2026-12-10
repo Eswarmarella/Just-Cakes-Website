@@ -1,7 +1,7 @@
 import { defineConfig } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 import { resolve } from "node:path";
-import { renderHtml } from "./src/templates/render";
+import { renderHtml } from "render";
 
 const LOCAL_PHOTOS = process.env.LOCAL_PHOTOS === "1";
 (globalThis as { __LOCAL_PHOTOS__?: boolean }).__LOCAL_PHOTOS__ = LOCAL_PHOTOS;
