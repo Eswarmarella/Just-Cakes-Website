@@ -1,5 +1,5 @@
 import "../scripts/app";
-import { $, $$ } from "../scripts/util";
+import { $, $$ } from "util";
 
 const input = $<HTMLInputElement>("[data-search-input]")!;
 const filters = { eggless: false, express: false };
