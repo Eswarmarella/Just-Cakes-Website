@@ -1,6 +1,6 @@
 import "../scripts/app";
-import { $, $$ } from "../scripts/util";
-import { initOrderForm } from "../scripts/order-form";
+import { $, $$ } from "util";
+import { initOrderForm } from "order-form";
 
 /* Signature catalogue tabs */
 const tabs = $$("[data-tab]");
