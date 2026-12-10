@@ -1,9 +1,9 @@
 /** Two-way "Order ready-made cake / Request custom design" form → WhatsApp (+ optional form endpoint). */
-import { SITE, ORDER } from "../config";
-import { productById } from "../data/catalog";
-import { $, $$, esc, cleanPhone, openExternal, waHref, toast, setError } from "./util";
-import { validate, wireFields, rememberCustomer, prettyDate } from "./forms";
-import { nowIST, addDays } from "./time";
+import { SITE, ORDER } from "config";
+import { productById } from "catalog";
+import { $, $$, esc, cleanPhone, openExternal, waHref, toast, setError } from "util";
+import { validate, wireFields, rememberCustomer, prettyDate } from "forms";
+import { nowIST, addDays } from "time";
 
 type Mode = "ready" | "custom";
 
