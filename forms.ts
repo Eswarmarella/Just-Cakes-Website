@@ -1,4 +1,4 @@
-import { $, $$, cleanPhone, setError, store, toast } from "./util";
+import { $, $$, cleanPhone, setError, store, toast } from "util";
 
 /** Radio-style button groups: <div data-choice="name"><button data-value=".."> */
 export function choiceGroups(root: ParentNode = document) {
