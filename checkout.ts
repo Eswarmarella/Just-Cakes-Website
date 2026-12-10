@@ -1,12 +1,12 @@
-import "../scripts/app";
+import "app";
 import QRCode from "qrcode";
-import { SITE, ORDER, DELIVERY_AREAS } from "../config";
+import { SITE, ORDER, DELIVERY_AREAS } from "config";
 import { productById } from "../data/catalog";
 import { media } from "../templates/partials";
-import { $, $$, esc, inr, cleanPhone, setError, store, toast, copyText } from "../scripts/util";
-import { wireFields, rememberCustomer } from "../scripts/forms";
+import { $, $$, esc, inr, cleanPhone, setError, store, toast, copyText } from "util";
+import { wireFields, rememberCustomer } from "forms";
 import * as cart from "../scripts/cart";
-import { bookableDays, dayLabel, type Slot } from "../scripts/time";
+import { bookableDays, dayLabel, type Slot } from "time";
 
 type Mode = "pickup" | "delivery";
 const saved = store.get<{ mode?: Mode; area?: string; address?: string }>("jc_customer", {});
