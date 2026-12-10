@@ -1,9 +1,9 @@
 import "../scripts/app";
-import { PRODUCTS, startingPrice } from "../data/catalog";
-import { media } from "../templates/partials";
-import { whatsappIcon } from "../templates/icons";
-import { $, esc, inr, waHref } from "../scripts/util";
-import { initOrderForm } from "../scripts/order-form";
+import { PRODUCTS, startingPrice } from "catalog";
+import { media } from "partials";
+import { whatsappIcon } from "icons";
+import { $, esc, inr, waHref } from "util";
+import { initOrderForm } from "order-form";
 
 /* Design gallery: custom-quote and kids' theme cakes */
 const designs = PRODUCTS.filter((p) => p.category === "custom" || p.category === "kids");
