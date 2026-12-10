@@ -1,0 +1,26 @@
+{
+  "name": "just-cakes",
+  "description": "Just Cakes, Kovilambakkam — bakery website",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc",
+    "build:preview": "python3 tools/fetch-photos.py && LOCAL_PHOTOS=1 vite build --outDir dist-preview"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/qrcode": "^1.5.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^6.4.6"
+  },
+  "dependencies": {
+    "@fontsource-variable/playfair-display": "^5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "qrcode": "^1.5.4"
+  },
+  "private": true,
+  "type": "module"
+}

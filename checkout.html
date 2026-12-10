@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en-IN" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Checkout – Just Cakes</title>
+  <meta name="robots" content="noindex">
+  <!-- @meta -->
+  <script type="module" src="/src/pages/checkout.ts"></script>
+</head>
+<body data-page="checkout" class="bg-paper">
+<!-- @header checkout -->
+
+<main id="main" class="wrap py-8 md:py-12 pb-36 lg:pb-16">
+  <ol class="flex items-center gap-2 text-[14px] font-semibold text-ink-soft mb-6 md:mb-8" aria-label="Checkout progress" data-progress>
+    <li class="flex items-center gap-2" data-prog="1"><span class="grid place-items-center w-7 h-7 rounded-full bg-ink text-white text-[13px]">1</span>Details</li>
+    <li aria-hidden="true" class="w-8 h-px bg-line"></li>
+    <li class="flex items-center gap-2" data-prog="2"><span class="grid place-items-center w-7 h-7 rounded-full bg-white ring-1 ring-line text-[13px]">2</span>Pay</li>
+    <li aria-hidden="true" class="w-8 h-px bg-line"></li>
+    <li class="flex items-center gap-2" data-prog="3"><span class="grid place-items-center w-7 h-7 rounded-full bg-white ring-1 ring-line text-[13px]">3</span>Confirm</li>
+  </ol>
+
+  <div data-empty-checkout hidden class="card p-8 sm:p-12 text-center max-w-xl mx-auto">
+    <div class="mx-auto w-48"><!-- @art chocolate-truffle --></div>
+    <h1 class="text-3xl font-bold mt-4">Your cart is empty</h1>
+    <p class="text-ink-soft mt-2">Add a cake from the menu to check out.</p>
+    <a href="menu.html" class="btn btn-primary btn-lg mt-6">Browse the menu</a>
+  </div>
+
+  <div class="grid lg:grid-cols-[minmax(0,1fr)_400px] gap-6 lg:gap-8 items-start" data-checkout hidden>
+    <div class="min-w-0">
+      <!-- STEP 1: DETAILS -->
+      <form novalidate data-step="details" class="space-y-5" aria-labelledby="co-h">
+        <h1 id="co-h" class="text-3xl md:text-4xl font-bold">Checkout</h1>
+
+        <section class="card p-5 sm:p-6" aria-labelledby="mode-h">
+          <h2 id="mode-h" class="text-xl font-bold">How would you like it?</h2>
+          <div class="mt-4 grid grid-cols-2 gap-3" role="radiogroup" aria-labelledby="mode-h">
+            <button type="button" role="radio" class="opt !p-4" data-mode="pickup" aria-checked="true">
+              <span class="flex items-center gap-2 font-bold text-[16px]">{{icon:store:w-5 h-5 text-berry}}Store pickup</span>
+              <span class="block text-[13px] text-ink-soft mt-1">S. Kolathur · Free</span>
+            </button>
+            <button type="button" role="radio" class="opt !p-4" data-mode="delivery" aria-checked="false">
+              <span class="flex items-center gap-2 font-bold text-[16px]">{{icon:truck:w-5 h-5 text-berry}}Home delivery</span>
+              <span class="block text-[13px] text-ink-soft mt-1">2-hr express · nearby areas</span>
+            </button>
+          </div>
+          <div class="mt-5 grid sm:grid-cols-[220px_1fr] gap-4" data-delivery-fields hidden>
+            <div data-field>
+              <label for="area" class="label">Area *</label>
+              <select id="area" class="field" data-area></select>
+            </div>
+            <div data-field>
+              <label for="address" class="label">Full address *</label>
+              <textarea id="address" class="field !min-h-12" rows="2" autocomplete="street-address" placeholder="House no., street, landmark"></textarea>
+            </div>
+          </div>
+          <p class="mt-4 flex gap-2 text-[14px] text-ink-soft" data-pickup-note>{{icon:pin:w-4 h-4 shrink-0 mt-0.5}}<span>{{address}} ({{landmark}})</span></p>
+        </section>
+
+        <section class="card p-5 sm:p-6" aria-labelledby="when-h">
+          <div class="flex items-baseline justify-between gap-3">
+            <h2 id="when-h" class="text-xl font-bold" data-when-title>Pickup date & time</h2>
+            <span class="text-[13px] text-ink-soft whitespace-nowrap">Chennai time</span>
+          </div>
+          <p class="hint !mt-1" data-lead-note></p>
+          <div class="mt-4 flex gap-2 overflow-x-auto no-scrollbar -mx-5 px-5 sm:-mx-6 sm:px-6 pb-1" role="radiogroup" aria-label="Date" data-days></div>
+          <div class="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-2" role="radiogroup" aria-label="Time slot" data-slots data-err-id="slots"></div>
+          <p class="hint" data-slot-note></p>
+        </section>
+
+        <section class="card p-5 sm:p-6" aria-labelledby="you-h">
+          <h2 id="you-h" class="text-xl font-bold">Your details</h2>
+          <div class="mt-4 grid sm:grid-cols-2 gap-4">
+            <div data-field><label for="name" class="label">Name *</label><input id="name" class="field" autocomplete="name" placeholder="Full name"></div>
+            <div data-field><label for="phone" class="label">Mobile number *</label><input id="phone" class="field" type="tel" inputmode="tel" autocomplete="tel" placeholder="98765 43210" maxlength="16"></div>
+            <div class="sm:col-span-2"><label for="note" class="label">Note for the shop <span class="font-normal text-ink-soft">(optional)</span></label><input id="note" class="field" placeholder="e.g. Call before delivery, gate code"></div>
+          </div>
+        </section>
+      </form>
+
+      <!-- STEP 2: PAY -->
+      <section data-step="pay" hidden aria-labelledby="pay-h" class="space-y-5">
+        <div class="flex items-center gap-3">
+          <button type="button" class="grid place-items-center w-11 h-11 rounded-full bg-white ring-1 ring-line hover:ring-ink/30" data-back aria-label="Back to details">{{icon:chevronLeft:w-5 h-5}}</button>
+          <h1 id="pay-h" class="text-3xl md:text-4xl font-bold">Pay & confirm</h1>
+        </div>
+        <div class="card overflow-hidden">
+          <div class="bg-ink text-white p-5 sm:p-6 flex flex-wrap items-end justify-between gap-3">
+            <div><p class="text-white/70 text-[14px]">Amount to pay</p><p class="font-display text-5xl font-extrabold leading-none mt-1" data-pay-total>₹0</p></div>
+            <p class="text-[14px] text-white/80">Order <strong class="text-white" data-order-id></strong></p>
+          </div>
+          <div class="p-5 sm:p-6 grid sm:grid-cols-[200px_1fr] gap-6 items-center">
+            <div class="mx-auto w-full max-w-[220px]">
+              <div class="rounded-2xl ring-1 ring-line p-3 bg-white aspect-square grid place-items-center" data-qr aria-label="UPI QR code"></div>
+              <p class="text-center text-[13px] text-ink-soft mt-2">Scan with any UPI app</p>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[14px] text-ink-soft">UPI ID</p>
+              <div class="mt-1 flex items-center gap-2 rounded-2xl bg-paper ring-1 ring-line pl-4 pr-1.5 py-1.5">
+                <span class="font-bold text-lg truncate flex-1" data-upi-id></span>
+                <button type="button" class="btn btn-outline min-h-11 px-4 text-[15px] shrink-0" data-copy-upi>{{icon:copy:w-4 h-4}}<span>Copy</span></button>
+              </div>
+              <a href="#" class="btn btn-dark btn-lg btn-block mt-3" data-upi-link>{{icon:upi:w-5 h-5}}Pay with UPI app</a>
+              <p class="hint">Opens GPay, PhonePe or Paytm on your phone. On a computer, scan the QR code.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card p-5 sm:p-6">
+          <h2 class="text-xl font-bold">After paying</h2>
+          <ol class="mt-4 space-y-3">
+            <li class="flex gap-3"><span class="grid place-items-center w-8 h-8 rounded-full bg-berry-50 text-berry-600 font-bold shrink-0">1</span><span><strong>Pay</strong> via any UPI app (GPay, PhonePe, Paytm).</span></li>
+            <li class="flex gap-3"><span class="grid place-items-center w-8 h-8 rounded-full bg-berry-50 text-berry-600 font-bold shrink-0">2</span><span><strong>Take a screenshot</strong> of the payment confirmation.</span></li>
+            <li class="flex gap-3"><span class="grid place-items-center w-8 h-8 rounded-full bg-berry-50 text-berry-600 font-bold shrink-0">3</span><span><strong>Tap below</strong> to send your order to Just Cakes on WhatsApp and attach the screenshot.</span></li>
+          </ol>
+          <a href="#" target="_blank" rel="noopener" class="btn btn-gold btn-lg btn-block mt-6" data-send-wa>{{whatsapp:w-6 h-6}}Send order & screenshot on WhatsApp</a>
+          <p class="hint text-center">Your order details are typed in for you. Just attach the screenshot and press send.</p>
+        </div>
+      </section>
+
+      <!-- STEP 3: DONE -->
+      <section data-step="done" hidden class="card p-6 sm:p-10 text-center" aria-labelledby="done-h">
+        <span class="mx-auto grid place-items-center w-16 h-16 rounded-full bg-[#E9F7EE] text-wa-600">{{icon:check:w-8 h-8}}</span>
+        <h1 id="done-h" class="text-3xl font-bold mt-5">Almost there!</h1>
+        <p class="lead mt-3 max-w-md mx-auto">WhatsApp should have opened with your order <strong class="text-ink" data-order-id></strong>. Attach your payment screenshot and press send — we'll confirm shortly.</p>
+        <div class="mt-7 flex flex-col min-[420px]:flex-row justify-center gap-3">
+          <a href="#" target="_blank" rel="noopener" class="btn btn-wa btn-lg" data-send-wa>{{whatsapp:w-5 h-5}}Open WhatsApp again</a>
+          <button type="button" class="btn btn-outline btn-lg" data-finish>Done — start a new order</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- SUMMARY -->
+    <aside class="lg:sticky lg:top-28 card overflow-hidden" aria-labelledby="sum-h">
+      <button type="button" class="lg:hidden w-full flex items-center justify-between px-5 py-4 font-bold" aria-expanded="false" aria-controls="sumBody" data-sum-toggle>
+        <span id="sum-h" class="flex items-center gap-2">{{icon:bag:w-5 h-5}}Order summary <span class="text-ink-soft font-medium" data-sum-count></span></span>
+        <span class="flex items-center gap-2"><span data-sum-total-top></span>{{icon:chevronDown:w-5 h-5 transition}}</span>
+      </button>
+      <div id="sumBody" class="max-lg:hidden max-lg:border-t border-line">
+        <h2 class="hidden lg:block px-6 pt-6 text-xl font-bold">Order summary</h2>
+        <ul class="px-5 lg:px-6 pt-4 space-y-4" data-sum-lines></ul>
+        <div class="px-5 lg:px-6 pt-4">
+          <a href="menu.html" class="inline-flex items-center gap-1 text-[15px] font-semibold text-berry-600 hover:underline">{{icon:plus:w-4 h-4}}Add more items</a>
+        </div>
+        <dl class="mx-5 lg:mx-6 mt-4 pt-4 border-t border-line space-y-2 text-[15px]">
+          <div class="flex justify-between"><dt class="text-ink-soft">Subtotal</dt><dd class="font-semibold" data-sum-sub></dd></div>
+          <div class="flex justify-between"><dt class="text-ink-soft">Delivery</dt><dd class="font-semibold" data-sum-del></dd></div>
+          <div class="flex justify-between items-baseline pt-3 mt-1 border-t border-line"><dt class="font-bold text-lg">Total</dt><dd class="font-display text-3xl font-extrabold" data-sum-total></dd></div>
+        </dl>
+        <p class="mx-5 lg:mx-6 mt-2 text-[13px] text-wa-600 font-semibold" data-sum-free></p>
+      </div>
+      <div class="hidden lg:block p-6 pt-4" data-cta-wrap>
+        <button type="button" class="btn btn-primary btn-lg btn-block" data-continue>Continue to payment {{icon:arrowRight:w-5 h-5}}</button>
+        <p class="hint text-center flex items-center justify-center gap-1.5">{{icon:shield:w-4 h-4}}Pay securely with any UPI app</p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<!-- Mobile CTA -->
+<div class="lg:hidden fixed inset-x-0 bottom-0 z-[55] bg-white border-t border-line px-4 pt-3 pb-safe" data-mobile-cta hidden>
+  <button type="button" class="btn btn-primary btn-lg btn-block justify-between" data-continue>
+    <span>Continue to payment</span><span class="flex items-center gap-1.5"><span data-mobile-total>₹0</span>{{icon:arrowRight:w-5 h-5}}</span>
+  </button>
+</div>
+
+<!-- @footer -->
+<!-- @overlays checkout -->
+</body>
+</html>

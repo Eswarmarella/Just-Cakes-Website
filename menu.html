@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en-IN" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Signature Menu & Prices – Piñata, Truffle & Theme Cakes | Just Cakes, Kovilambakkam</title>
+  <meta name="description" content="Signature menu with prices: 3D heart piñata hammer cakes, chocolate truffle, fresh fruit & cream, kids' theme cakes, pastries and desserts. Eggless options, 2-hour express delivery in Kovilambakkam.">
+  <link rel="canonical" href="{{siteUrl}}/menu.html">
+  <meta property="og:title" content="Menu – Just Cakes, Kovilambakkam">
+  <meta property="og:description" content="Cakes, brownies and desserts with prices. Customise and order online.">
+  <!-- @meta -->
+  <script type="module" src="/src/pages/menu.ts"></script>
+</head>
+<body data-page="menu">
+<!-- @header menu -->
+
+<main id="main">
+  <section class="bg-paper border-b border-line">
+    <div class="wrap py-10 md:py-14">
+      <nav aria-label="Breadcrumb" class="text-[14px] text-ink-soft"><a href="index.html" class="hover:text-ink">Home</a> <span aria-hidden="true">/</span> <span class="text-ink">Menu</span></nav>
+      <h1 class="h-display mt-3 !text-[clamp(1.9rem,1.2rem+3vw,3.4rem)]">Signature menu</h1>
+      <p class="lead mt-3 max-w-2xl !text-ink/75">Freshly baked to order. Tap <strong>Quick buy</strong> to choose the weight, eggless, a message and add-ons — or order any cake straight on WhatsApp.</p>
+      <div class="mt-6 flex flex-col sm:flex-row gap-3 max-w-3xl">
+        <label class="relative flex-1">
+          <span class="sr-only">Search the menu</span>
+          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-ink-soft">{{icon:search:w-5 h-5}}</span>
+          <input type="search" class="field !pl-12 !rounded-full shadow-card !ring-white" placeholder="Search piñata, truffle, brownies…" data-search-input autocomplete="off">
+        </label>
+        <div class="flex gap-2">
+          <button type="button" class="opt !rounded-full !px-4 font-semibold inline-flex items-center gap-2 shadow-card !ring-white" aria-pressed="false" data-filter="eggless">{{icon:leaf:w-4 h-4 text-wa-600}}Eggless</button>
+          <button type="button" class="opt !rounded-full !px-4 font-semibold inline-flex items-center gap-2 shadow-card !ring-white whitespace-nowrap" aria-pressed="false" data-filter="express">{{icon:truck:w-4 h-4 text-berry}}2-hr express</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sticky top-16 md:top-[76px] z-40 bg-white/95 backdrop-blur-xl border-b border-line">
+    <nav class="wrap flex gap-2 overflow-x-auto no-scrollbar py-3" aria-label="Menu categories" data-chips>
+      <!-- @menuChips -->
+    </nav>
+  </div>
+
+  <div class="wrap py-10 md:py-14 space-y-14 md:space-y-16" data-menu>
+    <!-- @menu -->
+    <div class="text-center py-16" data-empty hidden>
+      <p class="font-display text-2xl font-bold">No matches</p>
+      <p class="text-ink-soft mt-1">Try another word, or ask us — we bake plenty that isn't listed.</p>
+      <div class="mt-5 flex justify-center gap-3 flex-wrap">
+        <button type="button" class="btn btn-outline" data-reset>Clear search</button>
+        <a href="{{wa:Hi Just Cakes! Do you make }}" target="_blank" rel="noopener" class="btn btn-gold">{{whatsapp:w-5 h-5}}Ask us</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap pb-16">
+    <div class="rounded-[28px] bg-cocoa text-white p-7 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold !text-white">Don't see what you're looking for?</h2>
+        <p class="text-white/70 mt-2 max-w-xl">We bake custom flavours, sizes and designs. Tell us what you have in mind.</p>
+      </div>
+      <div class="flex flex-col min-[420px]:flex-row gap-3 shrink-0">
+        <a href="custom-cakes.html#quote" class="btn btn-primary btn-lg">Design a custom cake</a>
+        <a href="{{wa:Hi Just Cakes! I'm looking for a cake that isn't on the menu.}}" target="_blank" rel="noopener" class="btn btn-gold btn-lg">{{whatsapp:w-5 h-5}}Ask us</a>
+      </div>
+    </div>
+    <p class="hint mt-4 text-center">“Onwards” prices are for the smallest size. Eggless adds ₹50 per kg. Theme and photo cake prices are confirmed on WhatsApp.</p>
+  </section>
+</main>
+
+<!-- @footer -->
+<!-- @overlays menu -->
+</body>
+</html>

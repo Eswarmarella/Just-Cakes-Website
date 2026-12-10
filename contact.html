@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en-IN" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contact & Directions – Just Cakes, S. Kolathur, Kovilambakkam</title>
+  <meta name="description" content="Call or WhatsApp +91 74012 02600 / +91 99633 29594, or visit Just Cakes at 4/120, Sunnambu Kolathur Main Rd, S. Kolathur, Kovilambakkam (near Adithya Chettinad Hotel), Chennai 600129. Open daily 9 AM – 10:30 PM.">
+  <link rel="canonical" href="{{siteUrl}}/contact.html">
+  <meta property="og:title" content="Contact Just Cakes">
+  <meta property="og:description" content="Call, WhatsApp or visit us in S. Kolathur, Kovilambakkam.">
+  <!-- @meta -->
+  <!-- @ld -->
+  <script type="module" src="/src/pages/contact.ts"></script>
+</head>
+<body data-page="contact">
+<!-- @header contact -->
+
+<main id="main">
+  <section class="bg-paper border-b border-line">
+    <div class="wrap py-10 md:py-14">
+      <nav aria-label="Breadcrumb" class="text-[14px] text-ink-soft"><a href="index.html" class="hover:text-ink">Home</a> <span aria-hidden="true">/</span> <span class="text-ink">Contact</span></nav>
+      <h1 class="h-display mt-3 !text-[clamp(1.9rem,1.2rem+3vw,3.4rem)]">We'd love to hear from you.</h1>
+      <p class="lead mt-3 max-w-2xl !text-ink/75">The quickest way to reach us is WhatsApp. For urgent same-day orders, please call.</p>
+
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <a href="{{wa:Hi Just Cakes! I have a question.}}" target="_blank" rel="noopener" class="group card p-5 hover:shadow-lift transition">
+          <span class="grid place-items-center w-11 h-11 rounded-2xl bg-gold text-ink">{{whatsapp:w-6 h-6}}</span>
+          <h2 class="mt-4 text-lg font-bold">WhatsApp</h2><p class="text-ink-soft text-[15px]">{{whatsappDisplay}}<br>Orders, questions, photos</p>
+          <span class="mt-3 inline-flex items-center gap-1 font-semibold text-gold-600">Start chat {{icon:arrowRight:w-4 h-4}}</span>
+        </a>
+        <a href="tel:{{phone}}" class="group card p-5 hover:shadow-lift transition">
+          <span class="grid place-items-center w-11 h-11 rounded-2xl bg-ink text-white">{{icon:phone:w-5 h-5}}</span>
+          <h2 class="mt-4 text-lg font-bold">Call</h2><p class="text-ink-soft text-[15px]">{{phoneDisplay}}<br>{{phone2Display}}</p>
+          <span class="mt-3 inline-flex items-center gap-1 font-semibold">Call now {{icon:arrowRight:w-4 h-4}}</span>
+        </a>
+        <a href="{{mapsUrl}}" target="_blank" rel="noopener" class="group card p-5 hover:shadow-lift transition">
+          <span class="grid place-items-center w-11 h-11 rounded-2xl bg-berry text-white">{{icon:pin:w-5 h-5}}</span>
+          <h2 class="mt-4 text-lg font-bold">Visit</h2><p class="text-ink-soft text-[15px]">{{landmark}}</p>
+          <span class="mt-3 inline-flex items-center gap-1 font-semibold text-berry-600">Get directions {{icon:arrowRight:w-4 h-4}}</span>
+        </a>
+        <div class="card p-5">
+          <span class="grid place-items-center w-11 h-11 rounded-2xl bg-cocoa text-white">{{icon:clock:w-5 h-5}}</span>
+          <h2 class="mt-4 text-lg font-bold">Hours</h2><p class="text-ink-soft text-[15px]">{{hours}}</p>
+          <p class="mt-3 font-semibold text-[15px]" data-open-now></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="map-h">
+    <div class="wrap grid lg:grid-cols-[1.1fr_0.9fr] gap-8 items-start">
+      <div>
+        <h2 id="map-h" class="h-section">Find the shop</h2>
+        <address class="not-italic mt-3 text-[17px] text-ink/85">{{address}}<br><span class="text-ink-soft">{{landmark}}</span></address>
+        <div class="mt-6 relative rounded-[28px] overflow-hidden ring-1 ring-line bg-paper aspect-[4/3] sm:aspect-[16/10]">
+          <div class="absolute inset-0"><!-- @shop --></div><!-- @photo contact -->
+          <iframe title="Map: Just Cakes, Sunnambu Kolathur Main Road, Kovilambakkam" class="absolute inset-0 w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="{{mapsEmbed}}" allowfullscreen></iframe>
+        </div>
+        <div class="mt-4"><!-- @contactActions --></div>
+      </div>
+
+      <form class="card p-5 sm:p-7" novalidate data-contact-form aria-labelledby="form-h">
+        <h2 id="form-h" class="text-2xl font-bold">Send us a message</h2>
+        <p class="text-ink-soft mt-1">We'll reply on WhatsApp.</p>
+        <div class="mt-6 grid gap-4">
+          <div>
+            <label for="qTopic" class="label">What's it about?</label>
+            <select id="qTopic" class="field">
+              <option>A question about a cake</option><option>Custom / theme cake</option><option>Bulk or office order</option><option>An existing order</option><option>Feedback</option>
+            </select>
+          </div>
+          <div data-field><label for="qName" class="label">Your name *</label><input id="qName" class="field" autocomplete="name" placeholder="Full name"></div>
+          <div data-field><label for="qPhone" class="label">Mobile number *</label><input id="qPhone" class="field" type="tel" inputmode="tel" autocomplete="tel" placeholder="98765 43210" maxlength="16"></div>
+          <div data-field><label for="qMsg" class="label">Message *</label><textarea id="qMsg" class="field" rows="4" placeholder="How can we help?"></textarea></div>
+        </div>
+        <button type="submit" class="btn btn-gold btn-lg btn-block mt-6">{{whatsapp:w-5 h-5}}Send on WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="delivery" class="band bg-paper border-y border-line scroll-mt-24" aria-labelledby="del-h">
+    <div class="wrap grid lg:grid-cols-[0.8fr_1.2fr] gap-8">
+      <div>
+        <p class="kicker">{{icon:truck:w-5 h-5}}Home delivery</p>
+        <h2 id="del-h" class="h-section mt-1">Where we deliver</h2>
+        <p class="lead mt-3">Same-day delivery in the slot you choose at checkout. Store pickup from S. Kolathur is always free.</p>
+      </div>
+      <div><!-- @delivery --></div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="faq-h">
+    <div class="wrap max-w-3xl">
+      <h2 id="faq-h" class="h-section text-center">Frequently asked</h2>
+      <div class="mt-8"><!-- @faq --></div>
+    </div>
+  </section>
+</main>
+
+<!-- @footer -->
+<!-- @overlays contact -->
+</body>
+</html>
